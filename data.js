@@ -10,7 +10,7 @@ const PORTFOLIO = {
     "Hyderabad, India"
   ],
   email: "manishdyavani@gmail.com",
-  resume: "https://docs.google.com/document/d/11n8QS_bf2JguXH8chtiJDbPNksnNXeng/edit?usp=drive_link&ouid=117089210020758495221&rtpof=true&sd=true",
+  resume: "https://drive.google.com/file/d/1q87V9SUlUX1dV3kEwH0FWpHIU2Xr_Tpy/view?usp=sharing",
 
   socials: [
     { label: "GitHub", url: "https://github.com/dyavanimanish" },

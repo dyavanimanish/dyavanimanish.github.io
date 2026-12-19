@@ -21,16 +21,20 @@
   }
   function $(id) { return document.getElementById(id); }
   function revealify(node) { node.classList.add("reveal"); return node; }
+  function chip(text) { return el("span", { className: "chip", text: text }); }
+  function bullets(className, items) {
+    return el("ul", { className: className }, items.map(function (t) { return el("li", { text: t }); }));
+  }
 
   // ---------- Head / hero ----------
-  document.title = D.name + " — " + D.role;
-  $("logo").textContent = D.initials || D.name.slice(0, 2).toUpperCase();
+  var displayName = D.name.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  document.title = displayName + " — Portfolio";
+  $("logo").textContent = displayName;
   $("heroEyebrow").textContent = D.greeting;
-  var h1 = $("heroName");
-  h1.appendChild(el("span", { className: "grad", text: D.name }));
-  h1.appendChild(document.createElement("br"));
-  h1.appendChild(document.createTextNode(D.role));
+  $("heroName").appendChild(el("span", { className: "grad", text: D.name }));
+  $("heroRole").textContent = D.role;
   $("heroTagline").textContent = D.tagline;
+  (D.heroMeta || []).forEach(function (m) { $("heroMeta").appendChild(el("li", { text: m })); });
 
   if (D.resume) {
     var r = $("resumeLink");
@@ -50,7 +54,7 @@
 
   // ---------- Skills ----------
   D.skills.forEach(function (g) {
-    var chips = el("div", { className: "chips" }, g.items.map(function (i) { return el("span", { className: "chip", text: i }); }));
+    var chips = el("div", { className: "chips" }, g.items.map(chip));
     $("skillsGrid").appendChild(revealify(el("div", { className: "skill-card" }, [el("h3", { text: g.group }), chips])));
   });
 
@@ -64,13 +68,19 @@
     var links = [];
     if (p.repo) links.push(el("a", { text: "Code ↗", href: p.repo }));
     if (p.live) links.push(el("a", { text: "Live demo ↗", href: p.live }));
-    var card = el("article", { className: "card" }, [
+
+    var head = el("div", { className: "card-head" }, [
       el("h3", { text: p.title }),
-      el("p", { text: p.description }),
-      el("div", { className: "chips" }, p.tags.map(function (t) { return el("span", { className: "chip", text: t }); })),
-      el("div", { className: "card-links" }, links)
+      el("span", { className: "card-meta", text: p.year || "" })
     ]);
-    revealify(card);
+    var kids = [head];
+    if (p.subtitle) kids.push(el("p", { className: "card-sub", text: p.subtitle }));
+    kids.push(el("p", { text: p.description }));
+    if (p.points && p.points.length) kids.push(bullets("card-points", p.points));
+    kids.push(el("div", { className: "chips" }, (p.stack || p.tags).map(chip)));
+    kids.push(el("div", { className: "card-links" }, links));
+
+    var card = revealify(el("article", { className: "card" }, kids));
     card._tags = p.tags;
     $("projectGrid").appendChild(card);
     return card;
@@ -88,21 +98,36 @@
   });
   if (allTags.length <= 2) filterWrap.hidden = true;
 
-  // ---------- Experience ----------
-  D.experience.forEach(function (e) {
+  // ---------- Certifications ----------
+  D.certifications.forEach(function (c) {
+    var kids = [
+      el("div", { className: "card-head" }, [
+        el("h3", { text: c.title }),
+        el("span", { className: "card-meta", text: c.date })
+      ]),
+      el("p", { className: "card-sub", text: c.issuer }),
+      el("p", { text: c.description })
+    ];
+    if (c.url) kids.push(el("div", { className: "card-links" }, [el("a", { text: "View certificate ↗", href: c.url })]));
+    $("certGrid").appendChild(revealify(el("article", { className: "card" }, kids)));
+  });
+
+  // ---------- Education ----------
+  D.education.forEach(function (e) {
     var head = el("div", { className: "t-head" }, [
-      el("h3", {}, [document.createTextNode(e.role + " · "), el("span", { className: "where", text: e.company })]),
+      el("h3", { text: e.title }),
       el("span", { className: "t-period", text: e.period })
     ]);
-    var list = el("ul", {}, e.points.map(function (p) { return el("li", { text: p }); }));
-    $("timeline").appendChild(revealify(el("li", { className: "t-item" }, [head, list])));
+    var kids = [head, el("p", { className: "where", text: e.place })];
+    if (e.points && e.points.length) kids.push(bullets("", e.points));
+    $("timeline").appendChild(revealify(el("li", { className: "t-item" }, kids)));
   });
 
   // ---------- Contact / footer ----------
   $("contactText").textContent = D.contactText;
   $("emailBtn").href = "mailto:" + D.email;
   $("emailBtn").textContent = "Email " + D.email;
-  $("footerText").textContent = "© " + new Date().getFullYear() + " " + D.name + ". Built with HTML, CSS & JavaScript.";
+  $("footerText").textContent = "© " + new Date().getFullYear() + " " + displayName + ". Built with HTML, CSS & JavaScript.";
 
   // ---------- Theme toggle ----------
   var root = document.documentElement;

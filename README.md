@@ -1,5 +1,3 @@
-# dyavanimanish.github.io
-
 # Portfolio
 
 A single-page personal portfolio built with plain HTML, CSS and JavaScript. There is no build step and no dependencies, so the files can be hosted on any static host as they are.
@@ -33,14 +31,15 @@ Edit the `PORTFOLIO` object in `data.js`.
 
 | Field | Description |
 | --- | --- |
-| `name`, `initials`, `role`, `tagline` | Hero section and nav logo |
+| `name`, `role`, `greeting`, `tagline`, `heroMeta` | Hero section. The name is also used for the nav logo and page title |
 | `email` | Target of the contact button (`mailto:`) |
 | `resume` | Path to a PDF, e.g. `"resume.pdf"`. Leave empty to hide the button |
 | `socials` | List of `{ label, url }` links shown under the hero |
 | `about`, `stats` | Paragraphs and headline numbers for the About section |
 | `skills` | Groups of `{ group, items }` |
-| `projects` | `{ title, description, tags, repo, live }`. Filter buttons are generated from `tags`. `repo` and `live` may be empty |
-| `experience` | `{ role, company, period, points }` for the timeline |
+| `projects` | `{ title, subtitle, year, description, points, tags, stack, repo, live }`. Filter buttons are generated from `tags`; `stack` is shown on the card. `repo` and `live` may be empty |
+| `certifications` | `{ title, issuer, date, description, url }` |
+| `education` | `{ title, place, period, points }` for the timeline |
 
 Other adjustments:
 

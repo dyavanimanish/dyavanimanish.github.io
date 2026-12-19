@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Your Name — Portfolio</title>
-  <meta name="description" content="Portfolio of Your Name — projects, skills and experience." />
+  <title>Dyavani Manish — Portfolio</title>
+  <meta name="description" content="Portfolio of Dyavani Manish, a B.Tech CSE (AI & ML) student at VIT Bhopal interested in data analytics, AI and machine learning." />
   <meta name="theme-color" content="#0b0d12" />
-  <meta property="og:title" content="Your Name — Portfolio" />
-  <meta property="og:description" content="Projects, skills and experience." />
+  <meta property="og:title" content="Dyavani Manish — Portfolio" />
+  <meta property="og:description" content="B.Tech CSE (AI & ML) student. Projects, skills and certifications in data analytics, AI and machine learning." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>Y</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>D</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -27,13 +27,14 @@
 
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#top" class="logo" id="logo">YN</a>
+      <a href="#top" class="logo" id="logo">Dyavani Manish</a>
       <nav aria-label="Primary">
         <ul class="nav-links" id="navLinks">
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#education">Education</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -49,7 +50,9 @@
       <div class="container hero-inner">
         <p class="eyebrow reveal" id="heroEyebrow"></p>
         <h1 class="reveal" id="heroName"></h1>
+        <p class="role reveal" id="heroRole"></p>
         <p class="lead reveal" id="heroTagline"></p>
+        <ul class="meta reveal" id="heroMeta" aria-label="Quick facts"></ul>
         <div class="hero-cta reveal">
           <a class="btn primary" href="#projects">View my work</a>
           <a class="btn ghost" href="#contact">Get in touch</a>
@@ -84,16 +87,23 @@
       </div>
     </section>
 
-    <section id="experience" class="section alt">
+    <section id="certifications" class="section alt">
       <div class="container">
-        <h2 class="section-title reveal">Experience</h2>
+        <h2 class="section-title reveal">Certifications</h2>
+        <div class="cards" id="certGrid"></div>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Education</h2>
         <ol class="timeline" id="timeline"></ol>
       </div>
     </section>
 
-    <section id="contact" class="section">
+    <section id="contact" class="section alt">
       <div class="container contact">
-        <h2 class="section-title reveal">Let’s work together</h2>
+        <h2 class="section-title reveal">Let’s connect</h2>
         <p class="lead reveal" id="contactText"></p>
         <a class="btn primary big reveal" id="emailBtn" href="#">Say hello</a>
       </div>

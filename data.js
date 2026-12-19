@@ -1,99 +1,124 @@
-/* ------------------------------------------------------------------
-   EDIT THIS FILE ONLY — everything on the site is generated from it.
-   Replace the placeholder text, links and projects with your own.
-------------------------------------------------------------------- */
 const PORTFOLIO = {
-  name: "Your Name",
-  initials: "YN",
-  role: "Full-Stack Developer",
-  greeting: "Hi, I'm",
+  name: "DYAVANI MANISH",
+  role: "Aspiring Data Analyst · AI Engineer · ML Engineer",
+  greeting: "Hello, I'm",
   tagline:
-    "I design and build fast, accessible web apps — from clean interfaces to reliable APIs.",
-  email: "you@example.com",
-  resume: "", // e.g. "resume.pdf" (put the file next to index.html) — leave empty to hide the button
+    "Computer Science student specialising in AI & ML, building data-driven and intelligent applications.",
+  heroMeta: [
+    "B.Tech CSE (AI & ML) · VIT Bhopal",
+    "Batch of 2027",
+    "Hyderabad, India"
+  ],
+  email: "manishdyavani@gmail.com",
+  resume: "https://docs.google.com/document/d/11n8QS_bf2JguXH8chtiJDbPNksnNXeng/edit?usp=drive_link&ouid=117089210020758495221&rtpof=true&sd=true",
 
   socials: [
-    { label: "GitHub", url: "https://github.com/your-username" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/your-username" },
-    { label: "X / Twitter", url: "https://x.com/your-username" }
+    { label: "GitHub", url: "https://github.com/dyavanimanish" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/dyavanimanish/" }
   ],
 
   about: [
-    "I'm a developer who enjoys turning messy problems into simple, well-crafted products. I care about performance, accessibility and code that is pleasant to maintain.",
-    "Outside of work you'll find me contributing to open source, writing about what I learn, and exploring new tools."
+    "I'm a B.Tech student in Computer Science and Engineering, specialising in AI & ML, at VIT Bhopal (2023–2027), with a CGPA of 8.88. I enjoy turning data into useful decisions and building machine learning systems that solve practical problems.",
+    "My projects so far include an AI-powered agriculture platform and a skill-matching web app with an LLM chatbot. I like working across the whole pipeline: preparing data, training and evaluating models, and putting them behind a simple web interface. I'm looking for opportunities to learn and contribute in data analytics, AI and machine learning."
   ],
 
   stats: [
-    { value: "3+", label: "Years experience" },
-    { value: "25+", label: "Projects shipped" },
-    { value: "10+", label: "Open-source contributions" }
+    { value: "8.88", label: "CGPA (B.Tech)" },
+    { value: "2", label: "Projects" },
+    { value: "3", label: "Certifications" },
+    { value: "0", label: "Years of work experience" }
   ],
 
   skills: [
-    { group: "Frontend", items: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Tailwind CSS"] },
-    { group: "Backend", items: ["Node.js", "Python", "FastAPI", "REST APIs", "PostgreSQL", "MongoDB"] },
-    { group: "Tools & Cloud", items: ["Git & GitHub", "Docker", "Vercel", "GitHub Actions", "Linux", "Figma"] }
+    { group: "Languages", items: ["Python", "Java", "SQL", "JavaScript"] },
+    { group: "Generative AI & NLP", items: ["Large Language Models (LLMs)", "Prompt Engineering", "NLP", "TF-IDF", "RAG", "Groq API"] },
+    { group: "Machine Learning & Data", items: ["Machine Learning", "Scikit-Learn", "XGBoost", "Ensemble Learning", "NumPy", "Pandas"] },
+    { group: "Web Development", items: ["HTML", "CSS", "JavaScript", "Node.js", "Express.js", "MongoDB"] },
+    { group: "Core CS & Tools", items: ["Data Structures & Algorithms", "OOP", "DBMS", "Git", "GitHub"] }
   ],
 
-  // "tags" drive the filter buttons automatically.
   projects: [
     {
-      title: "TaskFlow",
-      description: "A kanban-style task manager with drag-and-drop, offline support and real-time sync.",
-      tags: ["React", "Node.js", "MongoDB"],
-      repo: "https://github.com/your-username/taskflow",
-      live: "https://example.com"
-    },
-    {
-      title: "DataLens",
-      description: "Interactive dashboard that turns CSV uploads into shareable charts in seconds.",
-      tags: ["Python", "Data Viz"],
-      repo: "https://github.com/your-username/datalens",
+      title: "AgriSmart",
+      subtitle: "AI-Powered Smart Agriculture Platform",
+      year: "2026",
+      description:
+        "A web application that helps farmers with crop disease detection, crop recommendations and real-time market prices.",
+      points: [
+        "Recommends suitable crops from soil conditions and environmental parameters, including rainfall.",
+        "Integrates an API-based plant disease detection service.",
+        "Pulls government data sources to display updated agricultural commodity prices."
+      ],
+      tags: ["AI/ML", "Python", "Web"],
+      stack: ["Python", "HTML", "CSS", "JavaScript"],
+      repo: "https://github.com/dyavanimanish/AgriSmart",
       live: ""
     },
     {
-      title: "Weatherly",
-      description: "Minimal weather app with hourly forecasts, geolocation and an installable PWA shell.",
-      tags: ["JavaScript", "PWA", "API"],
-      repo: "https://github.com/your-username/weatherly",
-      live: "https://example.com"
-    },
-    {
-      title: "Snippet Vault",
-      description: "CLI + web app to save, search and sync code snippets across machines.",
-      tags: ["Python", "FastAPI", "CLI"],
-      repo: "https://github.com/your-username/snippet-vault",
+      title: "SkillHunt",
+      subtitle: "Skill Discovery and Collaboration Platform",
+      year: "2024",
+      description:
+        "A web platform where users showcase their skills, find people with complementary skills and connect for hackathons and collaborative projects.",
+      points: [
+        "Includes an AI-powered chatbot built on the Groq API.",
+        "Handles user profile management with Node.js, Express.js and MongoDB."
+      ],
+      tags: ["AI/ML", "Node.js", "Web"],
+      stack: ["HTML", "CSS", "JavaScript", "Node.js", "Express.js", "MongoDB", "Groq API"],
+      repo: "https://github.com/dyavanimanish/SkillHunt-WebD-and-AI-based-project",
       live: ""
     }
   ],
 
-  experience: [
+  certifications: [
     {
-      role: "Software Engineer",
-      company: "Company Name",
-      period: "2024 — Present",
-      points: [
-        "Built and shipped customer-facing features used by 50k+ monthly users.",
-        "Cut page load time by 40% through code-splitting and image optimisation."
-      ]
+      title: "Applied Machine Learning in Python",
+      issuer: "University of Michigan (Coursera)",
+      date: "Oct 2025",
+      description:
+        "Built and evaluated predictive models in Python, covering data visualisation, feature engineering and Scikit-Learn optimisation.",
+      url: "https://drive.google.com/file/d/1C7aURznu4UY-di8xwM46eiacEFU74yms/view?usp=drive_link"
     },
     {
-      role: "Junior Developer",
-      company: "Another Company",
-      period: "2022 — 2024",
-      points: [
-        "Developed internal tools that saved the support team ~10 hours per week.",
-        "Introduced automated testing and CI, reducing production bugs."
-      ]
+      title: "Generative AI using IBM Watsonx",
+      issuer: "IBM Career Education Program",
+      date: "July 2025",
+      description:
+        "Worked with foundation models and prompt engineering, and learned to build secure RAG pipelines using LLMs.",
+      url: "https://drive.google.com/file/d/146aHPTDafFvyZKaMeLZHpm3_13bJdREl/view?usp=drive_link"
     },
     {
-      role: "B.Sc. Computer Science",
-      company: "Your University",
-      period: "2018 — 2022",
-      points: ["Graduated with honours; focus on software engineering and databases."]
+      title: "Cloud Computing",
+      issuer: "NPTEL (Government-certified MOOC)",
+      date: "Jan – Apr 2025",
+      description:
+        "Studied cloud architecture models (IaaS, PaaS, SaaS), AWS infrastructure basics, virtualisation and Docker containers.",
+      url: "https://drive.google.com/file/d/1qywAbTfSBAjiBu8EBqc9BxBGVY0LcNzN/view?usp=drive_link"
+    }
+  ],
+
+  education: [
+    {
+      title: "B.Tech in Computer Science & Engineering (Specialisation in AI & ML)",
+      place: "Vellore Institute of Technology (VIT), Bhopal",
+      period: "2023 — 2027",
+      points: ["CGPA: 8.88 / 10.00"]
+    },
+    {
+      title: "Intermediate (Class XII)",
+      place: "Aurora Junior College, Metpally, Telangana",
+      period: "2020 — 2022",
+      points: ["Marks: 930 / 1000"]
+    },
+    {
+      title: "Secondary School (Class X)",
+      place: "Nikhil Bharat Convent High School, Metpally, Telangana",
+      period: "2020",
+      points: ["CGPA: 10 / 10"]
     }
   ],
 
   contactText:
-    "I'm open to freelance projects and full-time opportunities. If you have an idea or just want to say hi, my inbox is always open."
+    "I'm happy to talk about projects, collaborations or opportunities in data and AI. The easiest way to reach me is by email."
 };
